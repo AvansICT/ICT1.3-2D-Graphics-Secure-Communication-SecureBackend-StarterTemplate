@@ -1,0 +1,27 @@
+# MySecureBackend - Starter Template
+
+A robust REST API built with .NET 9 (C#), utilizing a SQL database for persistence and designed with integrated unit testing support.
+
+## Overview
+
+This solution is part of the 'Secure Backend' lessons, where you'll explore the essential components and best practices for building secure backend services.
+
+## Getting Started
+
+1. **Clone the repository.**
+2. **Open the solution** in your preferred IDE that supports .NET 9.
+3. **Set up a SQL Server database.**
+4. **Configure the connection string** to your database using [User Secrets](https://learn.microsoft.com/en-us/aspnet/core/security/app-secrets).
+5. **Initialize the database schema** by running the [database creation script](database_creation_script.sql).
+
+## Prerequisites
+
+- [.NET 9 SDK](https://dotnet.microsoft.com/download/dotnet/9.0) must be installed.
+- Access to a SQL Server instance.
+
+## Notes
+
+- This template is intended for educational purposes and as a starting point for secure backend development.
+- For further guidance, refer to the lesson materials or documentation.
+
+---
