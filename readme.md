@@ -11,6 +11,8 @@ This solution is part of the 'Secure Backend' lessons, where you'll explore the 
 1. **Clone the repository.**
 2. **Open the solution** in your preferred IDE that supports .NET 9.
 3. **Set up a SQL Server database.**
+
+### Optional (if you switch to database persistence)
 4. **Configure the connection string** to your database using [User Secrets](https://learn.microsoft.com/en-us/aspnet/core/security/app-secrets).
 5. **Initialize the database schema** by running the [database creation script](database_creation_script.sql).
 
