@@ -6,21 +6,22 @@ using System.Reflection;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
+// Register MVC controllers for handling HTTP requests.
 builder.Services.AddControllers();
 
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
+// Register OpenAPI/Swagger for API documentation and testing.
 builder.Services.AddOpenApi();
 builder.Services.Configure<RouteOptions>(o => o.LowercaseUrls = true);
 
-// Fetch the connection string from the configuration
+// Retrieve the SQL connection string from configuration.
 var sqlConnectionString = builder.Configuration.GetValue<string>("SqlConnectionString");
 var sqlConnectionStringFound = !string.IsNullOrWhiteSpace(sqlConnectionString);
 
+// Register authorization services for securing endpoints.
 builder.Services.AddAuthorization();
 
-// Activate the security middleware so we have additional controllers allowing users
-// to create accounts and login
+// Register ASP.NET Core Identity with Dapper stores for user authentication and management.
+// Configures password and user requirements.
 builder.Services.AddIdentityApiEndpoints<IdentityUser>(options =>
 {
     options.User.RequireUniqueEmail = true;
@@ -32,31 +33,36 @@ builder.Services.AddIdentityApiEndpoints<IdentityUser>(options =>
     options.ConnectionString = sqlConnectionString;
 });
 
-// Adding the HTTP Context accessor to be injected. This is needed by the AspNetIdentityAuthenticationService
-// to resolve the current user. This piece configuration makes it possible to use the currently authenticated user id
-// inside of controllers
+// Register IHttpContextAccessor for accessing HTTP context in services (e.g., to get current user info).
 builder.Services.AddHttpContextAccessor();
 builder.Services.AddTransient<IAuthenticationService, AspNetIdentityAuthenticationService>();
 
-// The repositories are configured here
-// We use the SQL connectionstring fetched earlier to setup up the repository
-builder.Services.AddTransient<IExampleObjectRepository, SqlExampleObjectRepository>(o => new SqlExampleObjectRepository(sqlConnectionString!));
+// Register application repositories.
+// By default, use an in-memory repository for example objects.
+builder.Services.AddTransient<IExampleObjectRepository, MemoryExampleObjectRepository>();
+
+// To use a SQL-backed repository instead, uncomment the following line:
+// builder.Services.AddTransient<IExampleObjectRepository, SqlExampleObjectRepository>(o => new SqlExampleObjectRepository(sqlConnectionString!));
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
+// Register OpenAPI/Swagger endpoints.
 app.MapOpenApi();
 
-// When someone browses to the homepage, a small diagnostic homepage is shown
+// Show a simple diagnostic homepage with API status, connection string presence, and build timestamp.
 var buildTimeStamp = File.GetCreationTime(Assembly.GetExecutingAssembly().Location);
 app.MapGet("/", () => $"The API is up 🚀 \nConnection string found: {(sqlConnectionStringFound ? "✅" : "❌")}\nBuild timestamp: {buildTimeStamp}");
 
+// Enforce HTTPS for all requests.
 app.UseHttpsRedirection();
 
+// Enable authorization middleware.
 app.UseAuthorization();
+
+// Register Identity endpoints for account management (register, login, etc.) under /account.
 app.MapGroup("/account").MapIdentityApi<IdentityUser>();
 
-// Activate the controllers and allow all visitors to make use of them.
+// Register all controller endpoints for the application.
 app.MapControllers();
 
 app.Run();

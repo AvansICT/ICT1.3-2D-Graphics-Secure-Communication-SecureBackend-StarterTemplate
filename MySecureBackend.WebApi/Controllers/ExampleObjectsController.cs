@@ -9,12 +9,12 @@ namespace MySecureBackend.WebApi.Controllers;
 [Route("[controller]")]
 [Consumes("application/json")]
 [Produces("application/json")]
-public class ExampleController : ControllerBase
+public class ExampleObjectsController : ControllerBase
 {
     private readonly IExampleObjectRepository _exampleObjectRepository;
     private readonly IAuthenticationService _authenticationService;
 
-    public ExampleController(IExampleObjectRepository exampleObjectRepository, IAuthenticationService authenticationService)
+    public ExampleObjectsController(IExampleObjectRepository exampleObjectRepository, IAuthenticationService authenticationService)
     {
         _exampleObjectRepository = exampleObjectRepository;
         _authenticationService = authenticationService;

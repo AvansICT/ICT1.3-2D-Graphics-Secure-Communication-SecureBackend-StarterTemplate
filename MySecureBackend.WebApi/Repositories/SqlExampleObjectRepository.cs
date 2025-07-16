@@ -18,7 +18,6 @@ namespace MySecureBackend.WebApi.Repositories
             using (var sqlConnection = new SqlConnection(sqlConnectionString))
             {
                await sqlConnection.ExecuteAsync("INSERT INTO [ExampleObject] (Id, Name, Number) VALUES (@Id, @Name, @Number)", exampleObject);
-              
             }
         }
 

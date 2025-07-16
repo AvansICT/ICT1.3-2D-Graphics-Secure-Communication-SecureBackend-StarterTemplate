@@ -11,10 +11,10 @@ using System.Collections.Generic;
 namespace MySecureBackend.Tests
 {
     [TestClass]
-    public sealed class ExampleControllerTests
+    public sealed class ExampleObjectsControllerTests
     {
 
-        private ExampleController controller;
+        private ExampleObjectsController controller;
         private Mock<IExampleObjectRepository> exampleObjectRepository;
         private Mock<IAuthenticationService> authenticationService;
 
@@ -25,7 +25,7 @@ namespace MySecureBackend.Tests
             exampleObjectRepository = new Mock<IExampleObjectRepository>();
             authenticationService = new Mock<IAuthenticationService>();
 
-            controller = new ExampleController(exampleObjectRepository.Object, authenticationService.Object);   
+            controller = new ExampleObjectsController(exampleObjectRepository.Object, authenticationService.Object);   
         }
 
 
