@@ -25,5 +25,6 @@ This solution is part of the 'Secure Backend' lessons, where you'll explore the 
 
 - This template is intended for educational purposes and as a starting point for secure backend development.
 - For further guidance, refer to the lesson materials or documentation.
+- The integrated workflow is an example for students, but is deactivated within this GitHub repository
 
 ---
