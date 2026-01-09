@@ -1,14 +1,21 @@
 ﻿using Microsoft.AspNetCore.Identity;
-using Microsoft.Identity.Client;
+using Microsoft.OpenApi;
 using MySecureBackend.WebApi.Repositories;
 using MySecureBackend.WebApi.Services;
 using System.Reflection;
-using Microsoft.OpenApi;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Register MVC controllers for handling HTTP requests.
 builder.Services.AddControllers();
+
+// Retrieve the SQL connection string from configuration.
+var sqlConnectionString = builder.Configuration.GetValue<string>("SqlConnectionString");
+var sqlConnectionStringFound = !string.IsNullOrWhiteSpace(sqlConnectionString);
+
+// Build a health message
+var buildTimeStamp = File.GetCreationTime(Assembly.GetExecutingAssembly().Location);
+string currentHealthMessage = $"The API is up 🚀 | Connection string found: {(sqlConnectionStringFound ? "✅" : "❌")} | Build timestamp: {buildTimeStamp}";
 
 // Register OpenAPI/Swagger for API documentation and testing.
 //builder.Services.AddEndpointsApiExplorer();
@@ -18,15 +25,11 @@ builder.Services.AddSwaggerGen(options =>
     {
         Title = "MySecureBackend API",
         Version = "v1",
-        Description = "MySecureBackend application",
+        Description = currentHealthMessage,
     });
 });
 
 builder.Services.Configure<RouteOptions>(o => o.LowercaseUrls = true);
-
-// Retrieve the SQL connection string from configuration.
-var sqlConnectionString = builder.Configuration.GetValue<string>("SqlConnectionString");
-var sqlConnectionStringFound = !string.IsNullOrWhiteSpace(sqlConnectionString);
 
 // Register authorization services for securing endpoints.
 builder.Services.AddAuthorization();
@@ -50,10 +53,10 @@ builder.Services.AddTransient<IAuthenticationService, AspNetIdentityAuthenticati
 
 // Register application repositories.
 // By default, use an in-memory repository for example objects.
-builder.Services.AddTransient<IExampleObjectRepository, MemoryExampleObjectRepository>();
+//builder.Services.AddTransient<IExampleObjectRepository, MemoryExampleObjectRepository>();
 
 // To use a SQL-backed repository instead, uncomment the following line:
-// builder.Services.AddTransient<IExampleObjectRepository, SqlExampleObjectRepository>(o => new SqlExampleObjectRepository(sqlConnectionString!));
+builder.Services.AddTransient<IExampleObjectRepository, SqlExampleObjectRepository>(o => new SqlExampleObjectRepository(sqlConnectionString!));
 
 var app = builder.Build();
 
@@ -68,10 +71,11 @@ if (app.Environment.IsDevelopment())
         options.RoutePrefix = "swagger"; // Access at /swagger
     });
 }
-
-// Show a simple diagnostic homepage with API status, connection string presence, and build timestamp.
-var buildTimeStamp = File.GetCreationTime(Assembly.GetExecutingAssembly().Location);
-app.MapGet("/", () => $"The API is up 🚀 \nConnection string found: {(sqlConnectionStringFound ? "✅" : "❌")}\nBuild timestamp: {buildTimeStamp}");
+else
+{
+    // Show the health message directly in non-development environments
+    app.MapGet("/", () => currentHealthMessage);
+}
 
 // Enforce HTTPS for all requests.
 app.UseHttpsRedirection();
