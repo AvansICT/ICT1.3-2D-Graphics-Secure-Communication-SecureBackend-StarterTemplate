@@ -13,9 +13,8 @@ builder.Services.AddControllers();
 var sqlConnectionString = builder.Configuration.GetValue<string>("SqlConnectionString");
 var sqlConnectionStringFound = !string.IsNullOrWhiteSpace(sqlConnectionString);
 
-// Build a health message
-var buildTimeStamp = File.GetCreationTime(Assembly.GetExecutingAssembly().Location);
-string currentHealthMessage = $"The API is up 🚀 | Connection string found: {(sqlConnectionStringFound ? "✅" : "❌")} | Build timestamp: {buildTimeStamp}";
+
+
 
 // Register OpenAPI/Swagger for API documentation and testing.
 //builder.Services.AddEndpointsApiExplorer();
@@ -25,7 +24,6 @@ builder.Services.AddSwaggerGen(options =>
     {
         Title = "MySecureBackend API",
         Version = "v1",
-        Description = currentHealthMessage,
     });
 });
 
@@ -69,11 +67,19 @@ if (app.Environment.IsDevelopment())
     {
         options.SwaggerEndpoint("/swagger/v1/swagger.json", "MySecureBackend API v1");
         options.RoutePrefix = "swagger"; // Access at /swagger
+        options.CacheLifetime = TimeSpan.Zero; // Disable caching for development
+
+        // Inject a warning in the Swagger UI if the SQL connection string is missing
+        if (!sqlConnectionStringFound)
+            options.HeadContent = "<h1 align=\"center\">❌ SqlConnectionString not found ❌</h1>";
     });
 }
 else
 {
     // Show the health message directly in non-development environments
+    var buildTimeStamp = File.GetCreationTime(Assembly.GetExecutingAssembly().Location);
+    string currentHealthMessage = $"The API is up 🚀 | Connection string found: {(sqlConnectionStringFound ? "✅" : "❌")} | Build timestamp: {buildTimeStamp}";
+
     app.MapGet("/", () => currentHealthMessage);
 }
 
