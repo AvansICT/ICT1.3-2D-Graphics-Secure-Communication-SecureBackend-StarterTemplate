@@ -5,11 +5,12 @@ env: # Change these settings if you like
   DOTNET_CORE_VERSION: 10.0.x
   PUBLISH_DIRECTORY: "./out/publish"
 on:
-  push:
-    branches:
-      - main
-      - deployment
-      - master # when the git repo is created in VS, this is necessary 
+#  Uncomment the following lines to enable automatic deployment on push to main, deployment, or master branches
+#  push:
+#    branches:
+#      - main
+#      - deployment
+#      - master 
 
   # Allows you to run this workflow manually from the Actions tab.
   workflow_dispatch:
