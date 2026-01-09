@@ -1,23 +1,18 @@
-﻿using Azure;
-using Microsoft.AspNetCore.Http.HttpResults;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using Moq;
 using MySecureBackend.WebApi.Controllers;
 using MySecureBackend.WebApi.Models;
 using MySecureBackend.WebApi.Repositories;
 using MySecureBackend.WebApi.Services;
-using System.Collections.Generic;
 
 namespace MySecureBackend.Tests
 {
     [TestClass]
     public sealed class ExampleObjectsControllerTests
     {
-
         private ExampleObjectsController controller;
         private Mock<IExampleObjectRepository> exampleObjectRepository;
         private Mock<IAuthenticationService> authenticationService;
-
 
         [TestInitialize]
         public void Setup()
@@ -25,16 +20,13 @@ namespace MySecureBackend.Tests
             exampleObjectRepository = new Mock<IExampleObjectRepository>();
             authenticationService = new Mock<IAuthenticationService>();
 
-            controller = new ExampleObjectsController(exampleObjectRepository.Object, authenticationService.Object);   
+            controller = new ExampleObjectsController(exampleObjectRepository.Object, authenticationService.Object);
         }
-
-
 
         [TestMethod]
         public async Task Get_ExampleObjectThatDoesNotExist_Returns404NotFound()
         {
             // Arrange
-            // Zorgen dat mijn repo geen resultaat geeft
             Guid id = Guid.NewGuid();
 
             exampleObjectRepository.Setup(x => x.SelectAsync(id)).ReturnsAsync(null as ExampleObject);
@@ -43,9 +35,7 @@ namespace MySecureBackend.Tests
             var response = await controller.GetByIdAsync(id);
 
             // Assert
-            Assert.IsInstanceOfType(response.Result, out NotFoundObjectResult notFoundObjectResult);
-
+            Assert.IsInstanceOfType<NotFoundObjectResult>(response.Result);
         }
-
     }
 }
