@@ -84,7 +84,7 @@ app.UseHttpsRedirection();
 app.UseAuthorization();
 
 // Register Identity endpoints for account management (register, login, etc.) under /account.
-app.MapGroup("/account").MapIdentityApi<IdentityUser>();
+app.MapGroup("/account").MapIdentityApi<IdentityUser>().WithTags("Account");
 
 // Register all controller endpoints for the application.
 app.MapControllers();
