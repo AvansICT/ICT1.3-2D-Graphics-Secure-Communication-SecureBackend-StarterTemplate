@@ -18,7 +18,7 @@ This solution is part of the 'Secure Backend' lessons, where you'll explore the 
 
 ## Prerequisites
 
-- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/9.0) must be installed.
+- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) must be installed.
 - Access to a SQL Server instance.
 
 ## Notes
