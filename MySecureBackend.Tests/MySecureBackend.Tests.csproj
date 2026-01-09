@@ -5,6 +5,8 @@
     <LangVersion>latest</LangVersion>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
+	 <!-- Ignore null reference warnings on this project -->
+	<NoWarn>8618</NoWarn>
   </PropertyGroup>
 
   <ItemGroup>

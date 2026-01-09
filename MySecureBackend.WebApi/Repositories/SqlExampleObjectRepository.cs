@@ -43,7 +43,7 @@ namespace MySecureBackend.WebApi.Repositories
             {
                 await sqlConnection.ExecuteAsync("UPDATE [ExampleObject] SET " +
                                                  "Name = @Name, " +
-                                                 "Number = @Number, " +
+                                                 "Number = @Number " +
                                                  "WHERE Id = @Id", exampleObject);
 
             }

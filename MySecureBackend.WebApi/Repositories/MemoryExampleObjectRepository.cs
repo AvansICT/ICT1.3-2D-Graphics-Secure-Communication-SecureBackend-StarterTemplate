@@ -4,6 +4,7 @@ namespace MySecureBackend.WebApi.Repositories
 {
     public class MemoryExampleObjectRepository : IExampleObjectRepository
     {
+        // Ignoring thread safety for simplicity
         private static List<ExampleObject> exampleObjects = [];
 
         public Task DeleteAsync(Guid id)

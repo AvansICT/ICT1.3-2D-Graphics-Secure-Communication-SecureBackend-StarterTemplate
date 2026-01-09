@@ -31,7 +31,6 @@ var sqlConnectionStringFound = !string.IsNullOrWhiteSpace(sqlConnectionString);
 // Register authorization services for securing endpoints.
 builder.Services.AddAuthorization();
 
-
 // Register ASP.NET Core Identity with Dapper stores for user authentication and management.
 // Configures password and user requirements.
 builder.Services.AddIdentityApiEndpoints<IdentityUser>(options =>
