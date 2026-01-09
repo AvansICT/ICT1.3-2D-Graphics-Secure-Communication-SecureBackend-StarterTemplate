@@ -3,6 +3,7 @@ using Microsoft.Identity.Client;
 using MySecureBackend.WebApi.Repositories;
 using MySecureBackend.WebApi.Services;
 using System.Reflection;
+using Microsoft.OpenApi;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -10,7 +11,17 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllers();
 
 // Register OpenAPI/Swagger for API documentation and testing.
-builder.Services.AddOpenApi();
+//builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen(options =>
+{
+    options.SwaggerDoc("v1", new OpenApiInfo
+    {
+        Title = "MySecureBackend API",
+        Version = "v1",
+        Description = "MySecureBackend application",
+    });
+});
+
 builder.Services.Configure<RouteOptions>(o => o.LowercaseUrls = true);
 
 // Retrieve the SQL connection string from configuration.
@@ -19,6 +30,7 @@ var sqlConnectionStringFound = !string.IsNullOrWhiteSpace(sqlConnectionString);
 
 // Register authorization services for securing endpoints.
 builder.Services.AddAuthorization();
+
 
 // Register ASP.NET Core Identity with Dapper stores for user authentication and management.
 // Configures password and user requirements.
@@ -47,7 +59,16 @@ builder.Services.AddTransient<IExampleObjectRepository, MemoryExampleObjectRepos
 var app = builder.Build();
 
 // Register OpenAPI/Swagger endpoints.
-app.MapOpenApi();
+//app.MapOpenApi();
+if (app.Environment.IsDevelopment())
+{
+    app.UseSwagger();
+    app.UseSwaggerUI(options =>
+    {
+        options.SwaggerEndpoint("/swagger/v1/swagger.json", "MySecureBackend API v1");
+        options.RoutePrefix = "swagger"; // Access at /swagger
+    });
+}
 
 // Show a simple diagnostic homepage with API status, connection string presence, and build timestamp.
 var buildTimeStamp = File.GetCreationTime(Assembly.GetExecutingAssembly().Location);
