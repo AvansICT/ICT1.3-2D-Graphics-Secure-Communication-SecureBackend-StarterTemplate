@@ -14,7 +14,7 @@ This solution is part of the 'Secure Backend' lessons, where you'll explore the 
 
 ### Optional (if you switch to database persistence)
 4. **Configure the connection string** to your database using [User Secrets](https://learn.microsoft.com/en-us/aspnet/core/security/app-secrets).
-5. **Initialize the database schema** by running the [database creation script](database_creation_script.sql).
+5. **Initialize the database schema** by running the [database creation script](./database_creation_script.sql).
 
 ## Prerequisites
 
