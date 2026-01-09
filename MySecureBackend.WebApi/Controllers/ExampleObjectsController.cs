@@ -56,7 +56,7 @@ public class ExampleObjectsController : ControllerBase
         if (existingExampleObject == null)
             return NotFound(new ProblemDetails { Detail = $"ExampleObject {exampleObjectId} not found" });
 
-        if (existingExampleObject.Id != exampleObjectId)
+        if (exampleObject.Id != exampleObjectId)
             return Conflict(new ProblemDetails { Detail = "The id of the ExampleObject in the route does not match the id of the ExampleObject in the body" });
 
         await _exampleObjectRepository.UpdateAsync(exampleObject);
