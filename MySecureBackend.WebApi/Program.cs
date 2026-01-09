@@ -13,9 +13,6 @@ builder.Services.AddControllers();
 var sqlConnectionString = builder.Configuration.GetValue<string>("SqlConnectionString");
 var sqlConnectionStringFound = !string.IsNullOrWhiteSpace(sqlConnectionString);
 
-
-
-
 // Register OpenAPI/Swagger for API documentation and testing.
 //builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(options =>
