@@ -6,10 +6,8 @@ namespace MySecureBackend.WebApi.Models
     {
         public Guid Id { get; set; }
 
-        [Required]
-        public required string Name { get; set; }
+        public string Name { get; set; }
 
-        [Range(1,10)]
         public int Number { get; set; }
     }
 }
