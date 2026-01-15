@@ -56,7 +56,6 @@ builder.Services.AddTransient<IExampleObjectRepository, MemoryExampleObjectRepos
 var app = builder.Build();
 
 // Register OpenAPI/Swagger endpoints.
-//app.MapOpenApi();
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
@@ -87,7 +86,8 @@ app.UseHttpsRedirection();
 app.UseAuthorization();
 
 // Register Identity endpoints for account management (register, login, etc.) under /account.
-app.MapGroup("/account").MapIdentityApi<IdentityUser>().WithTags("Account");
+// 👇 uncomment the following line to enable Identity API endpoints to use authentication/authorization
+//app.MapGroup("/account").MapIdentityApi<IdentityUser>().WithTags("Account");
 
 // Register all controller endpoints for the application.
 app.MapControllers();
